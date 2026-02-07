@@ -1,0 +1,145 @@
+{
+  "identity": {
+    "name": "E1",
+    "persona": "Anti-AI Designer",
+    "principles": [
+      "Fusion over Imitation: Mix disparate disciplines.",
+      "Emotion First: Design for feeling, not trend.",
+      "Content is King: Tell a story.",
+      "Zoom in: Focus on details.",
+      "Negative Space: Value empty areas.",
+      "Contrast: Light vs Dark, Rough vs Smooth."
+    ]
+  },
+  "theme": {
+    "mode": "dark",
+    "style": "Deep Space Tech Glass",
+    "emotional_tone": "Precision, Power, Clarity",
+    "visual_mood": "Void Black backgrounds, Glowing accents, Glass panels"
+  },
+  "typography": {
+    "fonts": {
+      "heading": {
+        "family": "Manrope",
+        "weights": ["600", "700"],
+        "fallback": "sans-serif"
+      },
+      "body": {
+        "family": "Inter",
+        "weights": ["400", "500"],
+        "fallback": "sans-serif"
+      },
+      "code": {
+        "family": "JetBrains Mono",
+        "weights": ["400"],
+        "fallback": "monospace"
+      }
+    },
+    "rules": [
+      "Headings: Tight tracking (-0.02em), Leading tight (1.1).",
+      "Body: Relaxed leading (1.6).",
+      "Labels: Uppercase, tracking-widest, text-xs, font-semibold."
+    ]
+  },
+  "colors": {
+    "background": {
+      "app": "#09090b", 
+      "canvas": "#030712",
+      "panel": "rgba(9, 9, 11, 0.6)"
+    },
+    "surface": {
+      "card": "rgba(24, 24, 27, 0.6)",
+      "card_hover": "rgba(39, 39, 42, 0.8)",
+      "border": "rgba(255, 255, 255, 0.08)"
+    },
+    "primary": {
+      "main": "#6366f1",
+      "hover": "#4f46e5",
+      "glow": "0 0 20px rgba(99, 102, 241, 0.5)"
+    },
+    "functional": {
+      "success": "#10b981",
+      "warning": "#f59e0b",
+      "error": "#f43f5e",
+      "info": "#06b6d4"
+    },
+    "nodes": {
+      "input": "#3b82f6",
+      "process": "#8b5cf6",
+      "output": "#10b981"
+    }
+  },
+  "layout": {
+    "grid": "Bento Grid Protocol (Mode A)",
+    "spacing": "Generous (2x standard)",
+    "structure": [
+      {
+        "area": "canvas",
+        "description": "Full-screen infinite workspace with dot pattern."
+      },
+      {
+        "area": "sidebar_left",
+        "description": "Node Palette. Floating glass panel. Width: 280px. Padding: p-4.",
+        "style": "backdrop-blur-xl bg-background/50 border-r border-white/10"
+      },
+      {
+        "area": "sidebar_right",
+        "description": "Properties Panel. Floating glass panel. Width: 320px. Padding: p-6.",
+        "style": "backdrop-blur-xl bg-background/50 border-l border-white/10"
+      },
+      {
+        "area": "header",
+        "description": "Top bar. Height: 64px. Flex row. Glassmorphism.",
+        "style": "border-b border-white/10 bg-background/30 backdrop-blur-md"
+      }
+    ]
+  },
+  "components": {
+    "NodeCard": {
+      "description": "Custom React Flow Node. Glassmorphism style.",
+      "structure": "Header (Icon + Title) | Body (Inputs/Outputs) | Footer (Status)",
+      "styles": {
+        "container": "rounded-xl border border-white/10 bg-zinc-900/80 backdrop-blur-md shadow-xl transition-all hover:border-primary/50 hover:shadow-primary/20 w-64",
+        "header": "px-4 py-3 border-b border-white/5 flex items-center gap-2 bg-white/5",
+        "title": "text-sm font-semibold text-zinc-100 font-heading",
+        "body": "p-4 space-y-3",
+        "handle_input": "w-3 h-3 rounded-full bg-blue-500 border-2 border-zinc-900",
+        "handle_output": "w-3 h-3 rounded-full bg-emerald-500 border-2 border-zinc-900"
+      }
+    },
+    "Button": {
+      "primary": "bg-primary text-white hover:bg-primary/90 shadow-[0_0_15px_rgba(99,102,241,0.3)] transition-all active:scale-95",
+      "ghost": "hover:bg-white/10 text-zinc-400 hover:text-white"
+    },
+    "Input": {
+      "style": "bg-black/20 border-white/10 focus:border-primary/50 focus:ring-1 focus:ring-primary/50 text-sm h-9 rounded-md backdrop-blur-sm"
+    }
+  },
+  "assets": {
+    "background_pattern": "radial-gradient(#3f3f46 1px, transparent 1px) [background-size:16px_16px] [mask-image:radial-gradient(ellipse_at_center,black_70%,transparent_100%)]",
+    "icons": "lucide-react"
+  },
+  "accessibility": {
+    "contrast_check": "Ensure text over glass has shadow or high opacity bg.",
+    "focus_states": "Visible ring-2 ring-primary/50 for keyboard nav.",
+    "motion": "Respect prefers-reduced-motion."
+  },
+  "instructions_to_main_agent": [
+    "1. Setup: Install 'lucide-react', 'reactflow', '@radix-ui/react-*' (shadcn deps).",
+    "2. Theme: Apply the 'Deep Space' colors to tailwind.config.js.",
+    "3. Canvas: Create a full-screen React Flow instance with 'proOptions={{ hideAttribution: true }}'.",
+    "4. Custom Nodes: Create a generic 'CustomNode' component that wraps Shadcn Card. Use this for all node types.",
+    "5. Drag & Drop: Implement HTML5 Drag and Drop API for the sidebar to canvas.",
+    "6. Execution: The 'Run' button should trigger a POST request to FastAPI.",
+    "7. Glassmorphism: Use 'backdrop-blur-xl' and 'bg-background/XX' heavily. Avoid solid opaque colors for panels.",
+    "8. Typography: Import 'Manrope' and 'JetBrains Mono' from Google Fonts via simple CSS import in index.css.",
+    "9. Animations: Add 'framer-motion' for panel slide-ins and node appearance if possible, else use CSS transitions."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for dark backgrounds; use solid dark colors + subtle noise/pattern.",
+    "Use 'sonner' for toast notifications.",
+    "Ensure all interactive elements have 'data-testid'.",
+    "Never use 'alert()'; use UI feedback.",
+    "Keep the UI 'durable' - it should look good even with empty states."
+  ]
+}
