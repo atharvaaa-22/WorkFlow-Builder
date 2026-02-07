@@ -132,11 +132,13 @@ class WorkflowExecutor:
     async def execute_prompt_template(self, node: NodeData, inputs: Dict) -> Dict[str, Any]:
         template = node.data.get('template', '')
         
-        # Simple variable replacement
+        # Simple variable replacement - replace {{input}} with first input value
         result = template
-        for key, value in inputs.items():
-            if isinstance(value, dict) and 'output' in value:
-                result = result.replace(f"{{{{{key}}}}}", str(value['output']))
+        if inputs:
+            # Get first input value
+            first_input = next(iter(inputs.values()))
+            if isinstance(first_input, dict) and 'output' in first_input:
+                result = result.replace("{{input}}", str(first_input['output']))
         
         return {"output": result}
     
